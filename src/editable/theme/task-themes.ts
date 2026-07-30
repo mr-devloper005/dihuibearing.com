@@ -2,13 +2,13 @@ import type { CSSProperties } from 'react'
 import type { TaskKey } from '@/lib/site-config'
 
 /*
-  Yelp-style task surfaces.
+  Industrial blue task surfaces.
 
-  Every task (archive + detail) now shares one cohesive premium identity:
-  clean white surfaces, the signature Yelp red accent, hairline gray borders
-  and a single crisp sans-serif — exactly like Yelp. Per-task copy (kicker /
-  note) still varies so each section keeps a little voice, but the visual
-  language is unified. Tokens are delivered via CSS variables (`--tk-*`).
+  Every task (archive + detail) shares one cohesive professional identity:
+  clean white surfaces, industrial blue accent, soft gray borders
+  and a modern sans-serif stack. Per-task copy (kicker / note) still varies
+  so each section keeps a little voice, but the visual language is unified.
+  Tokens are delivered via CSS variables (`--tk-*`).
 */
 
 export type TaskTheme = {
@@ -32,34 +32,34 @@ export type TaskTheme = {
   radius: string
 }
 
-const YELP_FONT = "'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif"
+const INDUSTRIAL_FONT = "'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif"
 
-// Shared Yelp palette — every task inherits this; only kicker/note differ.
+// Shared industrial palette — every task inherits this; only kicker/note differ.
 const base = {
   dark: false,
-  fontDisplay: YELP_FONT,
-  fontBody: YELP_FONT,
+  fontDisplay: INDUSTRIAL_FONT,
+  fontBody: "'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif",
   bg: '#ffffff',
   surface: '#ffffff',
-  raised: '#f7f7f7',
-  text: '#1a1a1a',
-  muted: '#6b6b6b',
-  line: '#e6e6e6',
-  accent: '#d32323',
-  accentSoft: '#fdecec',
+  raised: '#f5f7fa',
+  text: '#2c2c2c',
+  muted: '#5a6a7a',
+  line: '#dce3eb',
+  accent: '#0077C8',
+  accentSoft: '#e8f4fc',
   onAccent: '#ffffff',
-  glow: 'rgba(211,35,35,0.06)',
+  glow: 'rgba(0,119,200,0.06)',
   radius: '0.75rem',
 } satisfies Omit<TaskTheme, 'kicker' | 'note'>
 
 export const taskThemes: Record<TaskKey, TaskTheme> = {
-  article: { ...base, kicker: 'Articles', note: 'In-depth reads, guides and stories worth your time.' },
-  listing: { ...base, kicker: 'Businesses', note: 'Find, compare and connect with local businesses.' },
-  classified: { ...base, kicker: 'Marketplace', note: 'Fresh offers and listings, ready to act on.' },
-  image: { ...base, kicker: 'Photos', note: 'A visual feed of standout images and galleries.' },
-  sbm: { ...base, kicker: 'Bookmarks', note: 'Curated resources and links worth saving.' },
-  pdf: { ...base, kicker: 'Documents', note: 'Downloadable guides, reports and references.' },
-  profile: { ...base, kicker: 'People', note: 'Discover creators, businesses and profiles.' },
+  article: { ...base, kicker: 'Industry Insights', note: 'Expert articles on bearing technology, maintenance guides, and industry trends.' },
+  listing: { ...base, kicker: 'Business Directory', note: 'Find trusted bearing manufacturers, distributors, and service providers.' },
+  classified: { ...base, kicker: 'Marketplace', note: 'Browse bearing equipment, spare parts, and industrial supplies.' },
+  image: { ...base, kicker: 'Product Gallery', note: 'Visual showcase of precision bearings and industrial components.' },
+  sbm: { ...base, kicker: 'Resources', note: 'Curated technical resources, specifications, and reference materials.' },
+  pdf: { ...base, kicker: 'Technical Library', note: 'Download datasheets, catalogs, and engineering documentation.' },
+  profile: { ...base, kicker: 'Companies', note: 'Discover bearing manufacturers, engineers, and industry professionals.' },
 }
 
 export function getTaskTheme(task: TaskKey): TaskTheme {
