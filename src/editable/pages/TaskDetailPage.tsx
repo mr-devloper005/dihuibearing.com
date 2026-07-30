@@ -126,7 +126,7 @@ const mapSrcFor = (post: SitePost) => {
 export function TaskDetailView({ task, post, related, comments = [] }: { task: TaskKey; post: SitePost; related: SitePost[]; comments?: Array<{ id: string; name: string; comment: string; createdAt: string }> }) {
   return (
     <EditableSiteShell>
-      <main style={taskThemeStyle(task)} className="min-h-screen bg-[var(--tk-bg)] text-[var(--tk-text)]">
+      <main style={taskThemeStyle(task)} className="min-h-screen bg-[#f5f7fa] text-[#2c2c2c]">
         {task === 'listing' ? <ListingDetail post={post} related={related} /> : null}
         {task === 'classified' ? <ClassifiedDetail post={post} related={related} /> : null}
         {task === 'image' ? <ImageDetail post={post} related={related} /> : null}
@@ -211,7 +211,7 @@ function ArticleDetail({ post, related, comments }: { post: SitePost; related: S
         <div className="mt-6 text-sm text-[var(--tk-muted)]">
           <span>{SITE_CONFIG.name}</span>
         </div>
-        {images[0] ? <img src={images[0]} alt="" className="mt-10 aspect-[16/9] w-full rounded-[var(--tk-radius)] border border-[var(--tk-line)] object-cover" /> : null}
+        {images[0] ? <img src={images[0]} alt="" className="mt-10 aspect-[16/9] w-full rounded-lg border border-gray-200 object-cover" /> : null}
         <BodyContent post={post} />
         <EditableArticleComments slug={post.slug} comments={comments} />
       </article>
@@ -235,7 +235,7 @@ function ListingDetail({ post, related }: { post: SitePost; related: SitePost[] 
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
         <article className="min-w-0">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-            <div className="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-[var(--tk-radius)] border border-[var(--tk-line)] bg-[var(--tk-raised)]">
+            <div className="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
               {logo ? <img src={logo} alt="" className="h-full w-full object-cover" /> : <Building2 className="h-12 w-12 text-[var(--tk-muted)]" />}
             </div>
             <div className="min-w-0">
@@ -260,7 +260,7 @@ function ListingDetail({ post, related }: { post: SitePost; related: SitePost[] 
   )
 }
 
-// ----- Classified: price-forward notice with a sticky action rail -----
+// ----- Classified: full-width header + image/content below -----
 function ClassifiedDetail({ post, related }: { post: SitePost; related: SitePost[] }) {
   const images = getImages(post)
   const price = getField(post, ['price', 'amount', 'budget'])
@@ -271,29 +271,38 @@ function ClassifiedDetail({ post, related }: { post: SitePost; related: SitePost
   const website = getField(post, ['website', 'url'])
   return (
     <>
-      <section className="mx-auto grid max-w-[var(--editable-container)] gap-10 px-6 py-14 sm:py-20 lg:grid-cols-[360px_minmax(0,1fr)] lg:px-8">
-        <aside className="lg:sticky lg:top-24 lg:self-start">
-          <BackLink task="classified" />
-          <div className="mt-7 rounded-[var(--tk-radius)] border border-[var(--tk-line)] bg-[var(--tk-surface)] p-7 shadow-[0_22px_60px_rgba(15,23,42,0.08)]">
-            <Kicker task="classified">Classified</Kicker>
-            <h1 className="editable-display mt-4 text-2xl font-semibold leading-tight tracking-[-0.02em]">{post.title}</h1>
-            <DetailMeta post={post} category={getField(post, ['category'])} />
-            <p className="editable-display mt-6 text-4xl font-semibold tracking-[-0.03em] text-[var(--tk-accent)]">{price || 'Open offer'}</p>
-            <div className="mt-6 space-y-2.5">
-              {condition ? <BadgeLine label="Condition" value={condition} /> : null}
-              {location ? <BadgeLine label="Location" value={location} /> : null}
-            </div>
-            <div className="mt-7 flex flex-wrap gap-3">
-              {phone ? <a href={`tel:${phone}`} className="inline-flex items-center gap-2 rounded-full bg-[var(--tk-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--tk-on-accent)] transition hover:opacity-90"><Phone className="h-4 w-4" /> Call now</a> : null}
-              {email ? <a href={`mailto:${email}`} className="inline-flex items-center gap-2 rounded-full border border-[var(--tk-line)] px-5 py-2.5 text-sm font-semibold transition hover:border-[var(--tk-accent)]"><Mail className="h-4 w-4" /> Email</a> : null}
-            </div>
+      <section className="mx-auto max-w-[var(--editable-container)] px-6 py-12 sm:py-16 lg:px-8">
+        <BackLink task="classified" />
+        {/* Header card — full width */}
+        <div className="mt-8 rounded-xl border border-gray-200 bg-white p-6 sm:p-8">
+          <Kicker task="classified">Classified listing</Kicker>
+          <h1 className="editable-display mt-4 text-3xl font-semibold leading-tight tracking-[-0.02em] sm:text-4xl">{post.title}</h1>
+          <DetailMeta post={post} category={getField(post, ['category'])} />
+          <div className="mt-5 flex flex-wrap items-center gap-4">
+            <span className="editable-display text-4xl font-semibold tracking-[-0.03em] text-[var(--tk-accent)]">{price || 'Open offer'}</span>
+            {condition ? <span className="rounded-full bg-[var(--tk-accent-soft)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--tk-accent)]">{condition}</span> : null}
+            {location ? <span className="inline-flex items-center gap-1.5 text-sm text-gray-500"><MapPin className="h-4 w-4 text-[var(--tk-accent)]" /> {location}</span> : null}
           </div>
-        </aside>
-        <article className="min-w-0">
-          <ImageStrip images={images} label="Offer images" large />
+          <div className="mt-6 flex flex-wrap gap-3">
+            {phone ? <a href={`tel:${phone}`} className="inline-flex items-center gap-2 rounded-full bg-[#333333] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#222222]"><Phone className="h-4 w-4" /> Call now</a> : null}
+            {email ? <a href={`mailto:${email}`} className="inline-flex items-center gap-2 rounded-full border border-gray-200 px-5 py-2.5 text-sm font-semibold transition hover:border-[#0077C8]"><Mail className="h-4 w-4" /> Email</a> : null}
+            {website ? <Link href={website} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-gray-200 px-5 py-2.5 text-sm font-semibold transition hover:border-[#0077C8]">Website <ExternalLink className="h-4 w-4" /></Link> : null}
+          </div>
+        </div>
+        {/* Image gallery */}
+        {images.length ? (
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {images.slice(0, 4).map((img, i) => (
+              <div key={`${img}-${i}`} className={`overflow-hidden rounded-xl border border-gray-200 bg-gray-50 ${i === 0 ? 'sm:col-span-2' : ''}`}>
+                <img src={img} alt="" className={`w-full object-cover ${i === 0 ? 'aspect-[16/7]' : 'aspect-[4/3]'}`} />
+              </div>
+            ))}
+          </div>
+        ) : null}
+        {/* Body content */}
+        <div className="mt-8 rounded-xl border border-gray-200 bg-white p-6 sm:p-8">
           <BodyContent post={post} />
-          <ContactAction website={website} phone={phone} email={email} />
-        </article>
+        </div>
       </section>
       <RelatedStrip task="classified" related={related} />
     </>
@@ -311,13 +320,13 @@ function ImageDetail({ post, related }: { post: SitePost; related: SitePost[] })
         <div className="mt-8 grid gap-10 lg:grid-cols-[1.4fr_0.6fr]">
           <div className="columns-1 gap-5 [column-fill:_balance] sm:columns-2">
             {gallery.map((image, index) => (
-              <figure key={`${image}-${index}`} className="mb-5 break-inside-avoid overflow-hidden rounded-[var(--tk-radius)] border border-[var(--tk-line)] bg-[var(--tk-surface)]">
+              <figure key={`${image}-${index}`} className="mb-5 break-inside-avoid overflow-hidden rounded-lg border border-gray-200 bg-white">
                 <img src={image} alt="" className="w-full object-cover" />
               </figure>
             ))}
           </div>
           <aside className="lg:sticky lg:top-24 lg:self-start">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--tk-line)] px-3.5 py-1.5 text-xs font-medium text-[var(--tk-muted)]"><Camera className="h-3.5 w-3.5 text-[var(--tk-accent)]" /> Image story</div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-gray-200 px-3.5 py-1.5 text-xs font-medium text-gray-500"><Camera className="h-3.5 w-3.5 text-[var(--tk-accent)]" /> Image story</div>
             <h1 className="editable-display mt-6 text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl">{post.title}</h1>
             {leadText(post) ? <p className="mt-6 text-lg leading-8 text-[var(--tk-muted)]">{leadText(post)}</p> : null}
             <BodyContent post={post} compact />
@@ -341,7 +350,7 @@ function BookmarkDetail({ post, related }: { post: SitePost; related: SitePost[]
         <h1 className="editable-display mt-4 text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl">{post.title}</h1>
         {leadText(post) ? <p className="mt-6 text-lg leading-8 text-[var(--tk-muted)]">{leadText(post)}</p> : null}
         {website ? (
-          <Link href={website} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[var(--tk-accent)] px-5 py-3 text-sm font-semibold text-[var(--tk-on-accent)] transition hover:opacity-90">
+          <Link href={website} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#333333] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#222222]">
             Open resource <ExternalLink className="h-4 w-4" />
           </Link>
         ) : null}
@@ -361,7 +370,7 @@ function PdfDetail({ post, related }: { post: SitePost; related: SitePost[] }) {
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
         <article className="min-w-0">
           <div className="flex items-center gap-5">
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-[var(--tk-radius)] bg-[var(--tk-accent-soft)] text-[var(--tk-accent)]"><FileText className="h-9 w-9" /></div>
+            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-[var(--tk-accent-soft)] text-[var(--tk-accent)]"><FileText className="h-9 w-9" /></div>
             <div className="min-w-0">
               <Kicker task="pdf">{categoryOf(post, 'Document')}</Kicker>
               <h1 className="editable-display mt-3 text-3xl font-semibold leading-[1.05] tracking-[-0.02em] sm:text-4xl">{post.title}</h1>
@@ -369,16 +378,16 @@ function PdfDetail({ post, related }: { post: SitePost; related: SitePost[] }) {
           </div>
           <BodyContent post={post} />
           {fileUrl ? (
-            <div className="mt-10 overflow-hidden rounded-[var(--tk-radius)] border border-[var(--tk-line)] bg-[var(--tk-surface)]">
-              <div className="flex items-center justify-between gap-3 border-b border-[var(--tk-line)] p-4">
+            <div className="mt-10 overflow-hidden rounded-lg border border-gray-200 bg-white">
+              <div className="flex items-center justify-between gap-3 border-b border-gray-200 p-4">
                 <span className="text-sm font-semibold">Document preview</span>
-                <Link href={fileUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[var(--tk-accent)] px-4 py-2 text-xs font-semibold text-[var(--tk-on-accent)] transition hover:opacity-90">Download <Download className="h-4 w-4" /></Link>
+                <Link href={fileUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#333333] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#222222]">Download <Download className="h-4 w-4" /></Link>
               </div>
               {/* min-height as well as the viewport height: a collapsed parent
                   must never be able to squash the embed to 0px, which is how the
                   document silently disappeared while the link still worked. */}
-              <iframe src={`${fileUrl}#toolbar=0&navpanes=0&scrollbar=0`} title={post.title} className="h-[78vh] min-h-[520px] w-full bg-[var(--tk-raised)]" />
-              <div className="border-t border-[var(--tk-line)] p-4 text-sm text-[var(--tk-muted)]">
+              <iframe src={`${fileUrl}#toolbar=0&navpanes=0&scrollbar=0`} title={post.title} className="h-[78vh] min-h-[520px] w-full bg-gray-50" />
+              <div className="border-t border-gray-200 p-4 text-sm text-gray-500">
                 Can&apos;t see the document?{' '}
                 <Link href={fileUrl} target="_blank" rel="noreferrer" className="font-semibold text-[var(--tk-accent)] underline">Open it in a new tab</Link>.
               </div>
@@ -387,10 +396,10 @@ function PdfDetail({ post, related }: { post: SitePost; related: SitePost[] }) {
         </article>
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
           {fileUrl ? (
-            <div className="rounded-[var(--tk-radius)] border border-[var(--tk-line)] bg-[var(--tk-surface)] p-6">
+            <div className="rounded-lg border border-gray-200 bg-white p-6">
               <p className="text-sm font-semibold">Get this document</p>
               <p className="mt-2 text-sm leading-6 text-[var(--tk-muted)]">Open or download the full file in a new tab.</p>
-              <Link href={fileUrl} target="_blank" rel="noreferrer" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--tk-accent)] px-5 py-3 text-sm font-semibold text-[var(--tk-on-accent)] transition hover:opacity-90">Download <Download className="h-4 w-4" /></Link>
+              <Link href={fileUrl} target="_blank" rel="noreferrer" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#333333] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#222222]">Download <Download className="h-4 w-4" /></Link>
             </div>
           ) : null}
           <RelatedPanel task="pdf" post={post} related={related} />
@@ -400,7 +409,7 @@ function PdfDetail({ post, related }: { post: SitePost; related: SitePost[] }) {
   )
 }
 
-// ----- Profile: identity-first with a sticky portrait -----
+// ----- Profile: horizontal hero card + content below -----
 function ProfileDetail({ post, related }: { post: SitePost; related: SitePost[] }) {
   const images = getImages(post)
   const role = getField(post, ['role', 'designation', 'company', 'location'])
@@ -408,26 +417,32 @@ function ProfileDetail({ post, related }: { post: SitePost; related: SitePost[] 
   const email = getField(post, ['email'])
   return (
     <>
-      <section className="mx-auto max-w-[var(--editable-container)] px-6 py-14 sm:py-20 lg:px-8">
+      <section className="mx-auto max-w-[var(--editable-container)] px-6 py-12 sm:py-16 lg:px-8">
         <BackLink task="profile" />
-        <div className="mt-8 grid gap-10 lg:grid-cols-[360px_minmax(0,1fr)]">
-          <aside className="lg:sticky lg:top-24 lg:self-start">
-            <div className="rounded-[var(--tk-radius)] border border-[var(--tk-line)] bg-[var(--tk-surface)] p-8 text-center shadow-[0_22px_60px_rgba(15,23,42,0.08)]">
-              <div className="mx-auto flex h-32 w-32 items-center justify-center overflow-hidden rounded-full border border-[var(--tk-line)] bg-[var(--tk-raised)]">
-                {images[0] ? <img src={images[0]} alt="" className="h-full w-full object-cover" /> : <UserRound className="h-14 w-14 text-[var(--tk-muted)]" />}
-              </div>
-              <h1 className="editable-display mt-6 text-2xl font-semibold tracking-[-0.02em]">{post.title}</h1>
-              {role ? <p className="mt-2 text-xs font-medium uppercase tracking-[0.16em] text-[var(--tk-accent)]">{role}</p> : null}
-              <DetailMeta post={post} center />
-              <ContactAction website={website} email={email} bare />
+        {/* Hero card — avatar left, info right */}
+        <div className="mt-8 rounded-xl border border-gray-200 bg-white p-6 sm:p-8">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+            <div className="mx-auto flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-full border border-gray-200 bg-gray-50 sm:mx-0">
+              {images[0] ? <img src={images[0]} alt="" className="h-full w-full object-cover" /> : <UserRound className="h-12 w-12 text-gray-400" />}
             </div>
-          </aside>
-          <article className="min-w-0">
-            <Kicker task="profile">Profile</Kicker>
-            <BodyContent post={post} />
-            <ImageStrip images={images.slice(1)} label="Gallery" />
-          </article>
+            <div className="min-w-0 text-center sm:text-left">
+              <Kicker task="profile">Profile</Kicker>
+              <h1 className="editable-display mt-3 text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">{post.title}</h1>
+              {role ? <p className="mt-2 text-sm font-medium uppercase tracking-[0.16em] text-[var(--tk-accent)]">{role}</p> : null}
+              <DetailMeta post={post} />
+            </div>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {website ? <Link href={website} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#333333] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#222222]">Website <ExternalLink className="h-4 w-4" /></Link> : null}
+            {email ? <a href={`mailto:${email}`} className="inline-flex items-center gap-2 rounded-full border border-gray-200 px-5 py-2.5 text-sm font-semibold transition hover:border-[#0077C8]"><Mail className="h-4 w-4" /> Email</a> : null}
+          </div>
         </div>
+        {/* Bio content */}
+        <div className="mt-8 rounded-xl border border-gray-200 bg-white p-6 sm:p-8">
+          <BodyContent post={post} />
+        </div>
+        {/* Gallery */}
+        <ImageStrip images={images.slice(1)} label="Gallery" />
       </section>
       <RelatedStrip task="profile" related={related} />
     </>
@@ -436,7 +451,7 @@ function ProfileDetail({ post, related }: { post: SitePost; related: SitePost[] 
 
 // ----- Shared building blocks -----
 function Divider() {
-  return <div className="my-10 h-px bg-[var(--tk-line)]" />
+  return <div className="my-10 h-px bg-gray-200" />
 }
 
 function BodyContent({ post, compact = false }: { post: SitePost; compact?: boolean }) {
@@ -454,7 +469,7 @@ function InfoGrid({ items }: { items: Array<[string, string, typeof MapPin]> }) 
   return (
     <div className="mt-8 grid gap-3 sm:grid-cols-2">
       {visible.map(([label, value, Icon]) => (
-        <div key={label} className="rounded-[var(--tk-radius)] border border-[var(--tk-line)] bg-[var(--tk-surface)] p-4">
+        <div key={label} className="rounded-lg border border-gray-200 bg-white p-4">
           <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-[var(--tk-muted)]"><Icon className="h-4 w-4 text-[var(--tk-accent)]" /> {label}</div>
           <p className="mt-2 break-words text-sm font-medium leading-6">{value}</p>
         </div>
@@ -469,7 +484,7 @@ function ImageStrip({ images, label, large = false }: { images: string[]; label:
     <section className="mt-10">
       <p className="text-xs font-medium uppercase tracking-[0.2em] text-[var(--tk-muted)]">{label}</p>
       <div className={`mt-4 grid gap-3 ${large ? 'sm:grid-cols-2' : 'grid-cols-2 sm:grid-cols-4'}`}>
-        {images.slice(0, large ? 4 : 8).map((image, index) => <img key={`${image}-${index}`} src={image} alt="" className="aspect-[4/3] rounded-[var(--tk-radius)] border border-[var(--tk-line)] object-cover" />)}
+        {images.slice(0, large ? 4 : 8).map((image, index) => <img key={`${image}-${index}`} src={image} alt="" className="aspect-[4/3] rounded-lg border border-gray-200 object-cover" />)}
       </div>
     </section>
   )
@@ -477,7 +492,7 @@ function ImageStrip({ images, label, large = false }: { images: string[]; label:
 
 function MapBox({ src, label }: { src: string; label: string }) {
   return (
-    <div className="overflow-hidden rounded-[var(--tk-radius)] border border-[var(--tk-line)] bg-[var(--tk-surface)]">
+    <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
       <div className="flex items-center gap-2 p-4 text-sm font-semibold"><MapPin className="h-4 w-4 text-[var(--tk-accent)]" /> {label || 'Map location'}</div>
       <iframe src={src} title="Map" loading="lazy" className="h-72 w-full border-0" />
     </div>
@@ -488,14 +503,14 @@ function ContactAction({ website, phone, email, bare = false }: { website?: stri
   if (!website && !phone && !email) return null
   const buttons = (
     <div className={`flex flex-wrap gap-2.5 ${bare ? 'justify-center' : ''}`}>
-      {website ? <Link href={website} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[var(--tk-accent)] px-4 py-2.5 text-sm font-semibold text-[var(--tk-on-accent)] transition hover:opacity-90">Website <ExternalLink className="h-4 w-4" /></Link> : null}
-      {phone ? <a href={`tel:${phone}`} className="inline-flex items-center gap-2 rounded-full border border-[var(--tk-line)] px-4 py-2.5 text-sm font-semibold transition hover:border-[var(--tk-accent)]"><Phone className="h-4 w-4" /> Call</a> : null}
-      {email ? <a href={`mailto:${email}`} className="inline-flex items-center gap-2 rounded-full border border-[var(--tk-line)] px-4 py-2.5 text-sm font-semibold transition hover:border-[var(--tk-accent)]"><Mail className="h-4 w-4" /> Email</a> : null}
+      {website ? <Link href={website} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#333333] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#222222]">Website <ExternalLink className="h-4 w-4" /></Link> : null}
+      {phone ? <a href={`tel:${phone}`} className="inline-flex items-center gap-2 rounded-full border border-gray-200 px-4 py-2.5 text-sm font-semibold transition hover:border-[#0077C8]"><Phone className="h-4 w-4" /> Call</a> : null}
+      {email ? <a href={`mailto:${email}`} className="inline-flex items-center gap-2 rounded-full border border-gray-200 px-4 py-2.5 text-sm font-semibold transition hover:border-[#0077C8]"><Mail className="h-4 w-4" /> Email</a> : null}
     </div>
   )
   if (bare) return <div className="mt-6">{buttons}</div>
   return (
-    <div className="rounded-[var(--tk-radius)] border border-[var(--tk-line)] bg-[var(--tk-surface)] p-6">
+    <div className="rounded-lg border border-gray-200 bg-white p-6">
       <p className="text-xs font-medium uppercase tracking-[0.2em] text-[var(--tk-muted)]">Quick actions</p>
       <div className="mt-4">{buttons}</div>
     </div>
@@ -504,7 +519,7 @@ function ContactAction({ website, phone, email, bare = false }: { website?: stri
 
 function BadgeLine({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-xl border border-[var(--tk-line)] bg-[var(--tk-raised)] px-4 py-3 text-sm">
+    <div className="flex items-center justify-between gap-4 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm">
       <span className="font-medium uppercase tracking-[0.12em] text-[var(--tk-muted)]">{label}</span>
       <span className="font-semibold">{value}</span>
     </div>
@@ -515,7 +530,7 @@ function RelatedPanel({ task, post, related }: { task: TaskKey; post: SitePost; 
   const taskConfig = getTaskConfig(task)
   return (
     <div className="space-y-6">
-      <div className="rounded-[var(--tk-radius)] border border-[var(--tk-line)] bg-[var(--tk-surface)] p-6">
+      <div className="rounded-lg border border-gray-200 bg-white p-6">
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-[var(--tk-muted)]">About this post</p>
         <div className="mt-4 grid gap-2.5 text-sm text-[var(--tk-muted)]">
           <p className="inline-flex items-center gap-2"><Tag className="h-4 w-4 text-[var(--tk-accent)]" /> {taskConfig?.label || task}</p>
@@ -523,7 +538,7 @@ function RelatedPanel({ task, post, related }: { task: TaskKey; post: SitePost; 
         </div>
       </div>
       {related.length ? (
-        <div className="rounded-[var(--tk-radius)] border border-[var(--tk-line)] bg-[var(--tk-surface)] p-6">
+        <div className="rounded-lg border border-gray-200 bg-white p-6">
           <div className="flex items-center justify-between gap-3">
             <h2 className="editable-display text-lg font-semibold tracking-[-0.02em]">More like this</h2>
             <Link href={taskConfig?.route || '/'} className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--tk-accent)]">View all</Link>
@@ -541,7 +556,7 @@ function RelatedStrip({ task, related }: { task: TaskKey; related: SitePost[] })
   if (!related.length) return null
   const taskConfig = getTaskConfig(task)
   return (
-    <section className="border-t border-[var(--tk-line)]">
+    <section className="border-t border-gray-200">
       <div className="mx-auto max-w-[var(--editable-container)] px-6 py-14 sm:py-16 lg:px-8">
         <div className="flex items-center justify-between">
           <h2 className="editable-display text-2xl font-semibold tracking-[-0.02em]">More {(taskConfig?.label || 'posts').toLowerCase()}</h2>
@@ -563,8 +578,8 @@ function RelatedCard({ task, post, grid = false }: { task: TaskKey; post: SitePo
   const href = `${getTaskConfig(task)?.route || `/${task}`}/${post.slug}`
   if (grid) {
     return (
-      <Link href={href} className="group block overflow-hidden rounded-[var(--tk-radius)] border border-[var(--tk-line)] bg-[var(--tk-surface)] transition duration-300 hover:-translate-y-1">
-        <div className="aspect-[16/10] overflow-hidden bg-[var(--tk-raised)]">
+      <Link href={href} className="group block overflow-hidden rounded-lg border border-gray-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
+        <div className="aspect-[16/10] overflow-hidden bg-gray-50">
           {image ? <img src={image} alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" /> : <div className="flex h-full items-center justify-center"><FileText className="h-7 w-7 text-[var(--tk-muted)]" /></div>}
         </div>
         <div className="p-5">
@@ -575,8 +590,8 @@ function RelatedCard({ task, post, grid = false }: { task: TaskKey; post: SitePo
     )
   }
   return (
-    <Link href={href} className="group flex gap-3 rounded-xl border border-[var(--tk-line)] p-3 transition hover:border-[var(--tk-accent)]">
-      {image && task !== 'sbm' ? <img src={image} alt="" className="h-16 w-16 shrink-0 rounded-lg object-cover" /> : <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-[var(--tk-raised)]"><FileText className="h-5 w-5 text-[var(--tk-muted)]" /></div>}
+    <Link href={href} className="group flex gap-3 rounded-xl border border-gray-200 p-3 transition hover:border-[#0077C8]">
+      {image && task !== 'sbm' ? <img src={image} alt="" className="h-16 w-16 shrink-0 rounded-lg object-cover" /> : <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-gray-50"><FileText className="h-5 w-5 text-[var(--tk-muted)]" /></div>}
       <div className="min-w-0">
         <h3 className="line-clamp-2 text-sm font-semibold leading-snug tracking-[-0.01em]">{post.title}</h3>
         <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-[var(--tk-muted)]">{stripHtml(summaryText(post))}</p>
