@@ -18,7 +18,7 @@ export function EditableHeroCollage({ images }: { images: string[] }) {
   useEffect(() => {
     if (pool.length <= 1) return
     if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
-    const id = setInterval(() => setTick((value) => value + 1), 4200)
+    const id = setInterval(() => setTick((value) => value + 1), 5000)
     return () => clearInterval(id)
   }, [pool.length])
 
@@ -40,7 +40,7 @@ export function EditableHeroCollage({ images }: { images: string[] }) {
                 key={i}
                 src={src}
                 alt=""
-                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1400ms] ease-in-out ${i === activeIndex ? 'opacity-100' : 'opacity-0'}`}
+                className={`absolute inset-0 h-full w-full object-cover transition-all duration-[1800ms] ease-in-out ${i === activeIndex ? 'opacity-100 scale-[1.05]' : 'opacity-0 scale-100'}`}
                 loading={cell === 0 && i === 0 ? 'eager' : 'lazy'}
                 {...(cell === 0 && i === 0 ? { fetchPriority: 'high' as const } : {})}
               />
