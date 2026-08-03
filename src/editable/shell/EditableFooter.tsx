@@ -4,12 +4,10 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { SITE_CONFIG } from '@/lib/site-config'
 import { globalContent } from '@/editable/content/global.content'
-import { useEditableLocalAuthSession } from '@/editable/components/EditableLocalAuthForms'
 
 export function EditableFooter() {
-  const taskLinks = SITE_CONFIG.tasks.filter((task) => task.enabled)
+  const taskLinks = SITE_CONFIG.tasks.filter((task) => task.enabled && task.key !== 'profile')
   const year = new Date().getFullYear()
-  const { session, logout } = useEditableLocalAuthSession()
 
   return (
     <footer className="border-t border-gray-200 bg-[#f9f9f9] text-gray-700">
@@ -35,23 +33,11 @@ export function EditableFooter() {
               <Link key={href} href={href} className="text-sm font-medium text-[#666] transition hover:text-[#0077C8]">{label}</Link>
             ))}
           </div>
-          <h3 className="mt-8 text-[10px] font-semibold uppercase tracking-[0.26em] text-gray-500">Company</h3>
-          <div className="mt-4 grid gap-2">
-            {(session
-              ? [['Create', '/create']]
-              : [['Login', '/login'], ['Sign up', '/signup']]
-            ).map(([label, href]) => (
-              <Link key={href} href={href} className="text-sm font-medium text-[#666] transition hover:text-[#0077C8]">{label}</Link>
-            ))}
-            {session ? <button type="button" onClick={logout} className="text-left text-sm font-medium text-[#666] transition hover:text-[#0077C8]">Logout</button> : null}
-          </div>
         </div>
 
         <div>
           <Link href="/" className="inline-flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded bg-gray-100">
-              <img src="/favicon.png?v=20260413" alt={SITE_CONFIG.name} className="h-8 w-8 object-contain" />
-            </span>
+            <img src="/favicon.png?v=20260413" alt={SITE_CONFIG.name} className="h-11 w-11 object-contain" />
             <span className="editable-display text-xl font-bold tracking-wide text-gray-900">{SITE_CONFIG.name}</span>
           </Link>
           <p className="mt-4 max-w-md text-sm leading-7 text-[#666]">{globalContent.footer?.description || SITE_CONFIG.description}</p>
